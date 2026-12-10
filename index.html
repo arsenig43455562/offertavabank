@@ -144,8 +144,8 @@ h1.h{font-size:clamp(40px,12.5vw,74px);margin:14px 0 0;overflow-wrap:anywhere}
   <!-- ШАГ 2: каналы -->
   <section id="step2">
     <div class="label">шаг 2 из 2</div>
-    <h1 class="h">Готово!<br>Теперь вступай<br>в <span class="y">3 канала</span></h1>
-    <p class="sub">Вступи во все три — без них обучение не пройти.</p>
+    <h1 class="h">Готово!<br>Теперь вступай<br>в <span class="y">4 канала</span></h1>
+    <p class="sub">Вступи во все четыре — без них обучение не пройти.</p>
 
     <div class="chans">
       <!-- ССЫЛКИ НА КАНАЛЫ: поменять href и названия -->
@@ -155,12 +155,15 @@ h1.h{font-size:clamp(40px,12.5vw,74px);margin:14px 0 0;overflow-wrap:anywhere}
       <a class="chan" href="https://t.me/+wa4jIWF94Pc0ZjFi" target="_blank" rel="noopener">
         <span class="n">02</span><span class="t"><b>Чат Вабанка</b><small>общение и вопросы</small></span><span class="go">Вступить</span>
       </a>
+      <a class="chan" href="https://t.me/+OtA5BiD2sS8xZTQy" target="_blank" rel="noopener">
+        <span class="n">03</span><span class="t"><b>РКО Season канал</b><small>вступи обязательно</small></span><span class="go">Вступить</span>
+      </a>
       <a class="chan" href="https://t.me/+b9rR0Z8grbgyZTFi" target="_blank" rel="noopener">
-        <span class="n">03</span><span class="t"><b>РКО Season чат</b><small>вступи обязательно</small></span><span class="go">Вступить</span>
+        <span class="n">04</span><span class="t"><b>РКО Season чат</b><small>вступи обязательно</small></span><span class="go">Вступить</span>
       </a>
     </div>
 
-    <div class="sticky" id="final" hidden>вступил во все 3? ты в игре. увидимся на первом уроке 🔥</div>
+    <div class="sticky" id="final" hidden>вступил во все 4? ты в игре. увидимся на первом уроке 🔥</div>
   </section>
 </main>
 
@@ -209,16 +212,17 @@ syncCta();
 
 form.addEventListener('submit', async e => {
   e.preventDefault();
-  const name = form.name.value.trim();
+  const name = form.name.value.trim().replace(/\s+/g, ' ');
   const digits = phone.value.replace(/\D/g, '');
-  const okName = name.length >= 3;
+  const nameParts = name.split(' ').filter(Boolean);
+  const okName = nameParts.length >= 3 && nameParts.every(p => /^[A-Za-zА-Яа-яЁё]{2,}(-[A-Za-zА-Яа-яЁё]{2,})*$/.test(p));
   const okPhone = digits.length === 11;
   const email = form.email.value.trim();
   const okEmail = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email);
   const okAgree = form.agree.checked;
   setErr('f-name', !okName); setErr('f-phone', !okPhone); setErr('f-email', !okEmail); setErr('f-agree', !okAgree);
   if (!okName || !okPhone || !okEmail || !okAgree) {
-    hint.textContent = !okName ? 'Впиши ФИО' : !okPhone ? 'Проверь номер телефона' : !okEmail ? 'Проверь почту' : 'Без принятия оферты вступить нельзя';
+    hint.textContent = !okName ? (nameParts.length < 3 ? 'Впиши полностью: фамилия, имя, отчество' : 'В ФИО только буквы') : !okPhone ? 'Проверь номер телефона' : !okEmail ? 'Проверь почту' : 'Без принятия оферты вступить нельзя';
     if (!okAgree) { const c = document.getElementById('f-agree'); c.classList.remove('err'); void c.offsetWidth; c.classList.add('err'); }
     return;
   }
@@ -236,7 +240,7 @@ form.addEventListener('submit', async e => {
 // отметка «вступил» на кнопке канала
 document.querySelectorAll('.chan').forEach(a => a.addEventListener('click', () => {
   a.classList.add('ok'); a.querySelector('.go').textContent = 'Открыто';
-  // стикер «ты в игре» — только когда нажаты все 3 кнопки
+  // стикер «ты в игре» — только когда нажаты все кнопки
   if (document.querySelectorAll('.chan.ok').length === document.querySelectorAll('.chan').length) {
     const fin = document.getElementById('final');
     if (fin.hidden) { fin.hidden = false; fin.classList.add('pop'); }
